@@ -26,6 +26,7 @@
 \def\BWTheme{bw}
 \def\FourColorTheme{4c}
 \def\GrayTheme{gray}
+\def\OutlineTheme{outline}
 
 % colors for letter G, A, P in "GAP"
 \definecolor{Gcolor}{named}{Crimson}
@@ -47,12 +48,23 @@
   \definecolor{Tcolor}{named}{WhiteSmoke}
 \fi
 
+% color for the remaining letters
+\colorlet{Ecolor}{Tcolor}
+
+% for dark backgrounds such as fabric: light outline around the symbol, light
+% remaining letters
+\ifx\Theme\OutlineTheme
+  \def\outlinewidth{2.5pt}
+  \definecolor{Ocolor}{named}{WhiteSmoke}
+  \colorlet{Ecolor}{Ocolor}
+\fi
+
 % style for the letter G, A, P
 \newcommand\gapstyle[1]{\textbf{\Huge#1}}
 
 % style for the remaining letters
 \ifx\ReducedMode\undefined
-  \newcommand\extrastyle[1]{{\LARGE{}\textcolor{Tcolor}{#1}}}
+  \newcommand\extrastyle[1]{{\LARGE{}\textcolor{Ecolor}{#1}}}
 \else
   \newcommand\extrastyle[1]{}
 \fi
@@ -120,15 +132,43 @@
   \def\nodelinewidth {3pt}
   \def\edgelinewidth {4pt}
   \def\arrowlinewidth {3pt}
-  \tikzset{dynkinarrow/.append style={>={Stealth[inset=3pt, angle=60:13pt, bend, round]}}}
+  \pgfkeys{/pgf/arrow keys/dynkintip/.style={inset=3pt, angle=60:13pt, bend, round}}
 \else
   % thicker lines for tiny rendering sizes
   \def\noderadius {2.56mm}
   \def\nodelinewidth {3pt}
   \def\edgelinewidth {4.5pt}
   \def\arrowlinewidth {4pt}
-  \tikzset{dynkinarrow/.append style={>={Stealth[inset=3pt, angle=70:16pt, bend, round]}}}
+  \pgfkeys{/pgf/arrow keys/dynkintip/.style={inset=3pt, angle=70:16pt, bend, round}}
 \fi
 \tikzset{dynkinnode/.append style={line width=\nodelinewidth}}
 \tikzset{dynkinedge/.append style={line width=\edgelinewidth}}
-\tikzset{dynkinarrow/.append style={line width=\arrowlinewidth}}
+\tikzset{dynkinarrow/.append style={line width=\arrowlinewidth, >={Stealth[dynkintip]}}}
+
+% Styles for the outline pass, which draws the symbol beneath itself with
+% every stroke widened by 2\outlinewidth.
+\ifx\outlinewidth\undefined\else
+  % Stealth tip dilated by \outlinewidth. Stealth caps its stroke width at
+  % (length - inset)/4, so widening the path does not widen the tip; this
+  % reuses Stealth's geometry and only strokes it wider.
+  \pgfdeclarearrow{
+    name = StealthOutline,
+    defaults = {length = +3pt 4.5 .8, width' = +0pt .75, inset' = +0pt 0.325, line width = +0pt 1 1},
+    setup code = {\csname pgf@ar@setup@Stealth\endcsname},
+    drawing code = {%
+      \advance\pgfarrowlinewidth by \outlinewidth
+      \advance\pgfarrowlinewidth by \outlinewidth
+      \csname pgf@ar@code@Stealth\endcsname},
+    parameters = {\csname pgf@ar@par@Stealth\endcsname,\outlinewidth},
+  }
+
+  \tikzset{outlinenode/.style={draw=Ocolor, fill=Ocolor, line width=\nodelinewidth+2*\outlinewidth}}
+  \tikzset{outlineedge/.style={draw=Ocolor, line width=\edgelinewidth+2*\outlinewidth}}
+  \tikzset{outlinearrow/.style={draw=Ocolor, line width=\arrowlinewidth+2*\outlinewidth,
+    >={StealthOutline[dynkintip, line width=\arrowlinewidth]}}}
+  \tikzset{outline/.style={
+    dynkinnodeZ/.style=outlinenode, dynkinnodeA/.style=outlinenode,
+    dynkinnodeB/.style=outlinenode, dynkinnodeC/.style=outlinenode,
+    dynkinedgeA/.style=outlineedge, dynkinedgeB/.style=outlineedge, dynkinedgeC/.style=outlineedge,
+    dynkinarrowAB/.style=outlinearrow, dynkinarrowBC/.style=outlinearrow, dynkinarrowCA/.style=outlinearrow}}
+\fi

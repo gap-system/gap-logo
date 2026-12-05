@@ -9,6 +9,8 @@
 \fi
   \coordinate (Z) at (0,0) {};
 
+  % the symbol: edges, nodes and arrows
+  \def\gapsymbol{%
   % draw the edges connecting the four circles / nodes
   \draw[shorten >= 2mm, shorten <=2mm, dynkinedgeA] (Z) -- (A);
   \draw[shorten >= 2mm, shorten <=2mm, dynkinedgeB] (Z) -- (B);
@@ -31,6 +33,13 @@
 
 \draw[<->, dynkinarrowCA] ({240+\rotationangle+\margin}:\radiusB)
   arc ({240+\rotationangle+\margin}:{360+\rotationangle-\margin}:\radiusB);
+  }
+
+  % outline beneath the symbol, for dark backgrounds
+\ifx\outlinewidth\undefined\else
+  \begin{scope}[outline]\gapsymbol\end{scope}
+\fi
+  \gapsymbol
 
 
   % Invisible circle to make bounding box centered on (0, 0)

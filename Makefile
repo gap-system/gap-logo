@@ -4,7 +4,7 @@
 # - svg2png
 TEXOPTS := --synctex=1 -shell-escape --file-line-error --halt-on-error
 
-THEMES := light dark bw 4c gray # bw = black&white;  4c = four colors
+THEMES := light dark bw 4c gray outline # bw = black&white;  4c = four colors; outline = for dark fabric
 
 FILE = gaplogo.pdf gaplogo.svg gaplogo.png \
  gaplogo-notext.pdf gaplogo-notext.svg gaplogo-notext.png \

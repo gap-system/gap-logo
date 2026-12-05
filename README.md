@@ -24,6 +24,18 @@ such as PNG.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 ![NoText GAP Logo](output/dark/gaplogo-notext.svg)
 
+### Outline variant
+
+For dark backgrounds where the dark theme looks too much like a negative,
+e.g. embroidery on dark fabric: the symbol keeps its black strokes and gets a
+light outline.
+
+![Full GAP Logo](output/outline/gaplogo.svg)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+![Reduced GAP Logo](output/outline/gaplogo-reduced.svg)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+![NoText GAP Logo](output/outline/gaplogo-notext.svg)
+
 ### Four color variant
 
 ![Full GAP Logo](output/4c/gaplogo.svg)
