@@ -18,6 +18,11 @@ such as PNG.
 
 ### Dark theme variant
 
+For dark backgrounds: the symbol keeps its black strokes and gets a thin
+gray outline. All other variants leave room for this outline, so a light
+and a dark logo of the same variant have the same size and can be swapped
+in place.
+
 ![Full GAP Logo](output/dark/gaplogo.svg)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 ![Reduced GAP Logo](output/dark/gaplogo-reduced.svg)
@@ -26,9 +31,8 @@ such as PNG.
 
 ### Outline variant
 
-For dark backgrounds where the dark theme looks too much like a negative,
-e.g. embroidery on dark fabric: the symbol keeps its black strokes and gets a
-light outline.
+For embroidery on dark fabric: like the dark theme, with a wider and
+lighter outline. It is larger than the other variants.
 
 ![Full GAP Logo](output/outline/gaplogo.svg)
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

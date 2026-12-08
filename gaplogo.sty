@@ -44,19 +44,35 @@
 \fi
 
 \definecolor{Tcolor}{named}{Black}
-\ifx\Theme\DarkTheme
-  \definecolor{Tcolor}{named}{WhiteSmoke}
-\fi
 
 % color for the remaining letters
 \colorlet{Ecolor}{Tcolor}
 
-% for dark backgrounds such as fabric: light outline around the symbol, light
-% remaining letters
+% for dark backgrounds: thin gray outline around the symbol, light remaining
+% letters
+\ifx\Theme\DarkTheme
+  \def\outlinewidth{1pt}
+  \definecolor{Ocolor}{named}{LightGray}
+  \definecolor{Ecolor}{named}{WhiteSmoke}
+\fi
+
+% for dark fabric: wider and lighter outline
 \ifx\Theme\OutlineTheme
   \def\outlinewidth{2.5pt}
   \definecolor{Ocolor}{named}{WhiteSmoke}
   \colorlet{Ecolor}{Ocolor}
+\fi
+
+% Room around the symbol for the dark theme's outline, reserved in every
+% theme so that all themes have the same size and line up when swapped.
+% An outline wider than this enlarges the logo.
+\ifx\outlinereserve\undefined
+  \def\outlinereserve{1pt}
+\fi
+\ifx\outlinewidth\undefined
+  \def\outlinepadding{\outlinereserve}
+\else
+  \def\outlinepadding{max(0pt, \outlinereserve - \outlinewidth)}
 \fi
 
 % style for the letter G, A, P
