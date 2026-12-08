@@ -42,13 +42,14 @@
   \gapsymbol
 
 
-  % Invisible circle to make bounding box centered on (0, 0)
+  % Invisible circle to make bounding box centered on (0, 0), padded to fit
+  % the dark theme's outline
   \draw[draw=none, fill=none] let
     \p1 = ($(current bounding box.east)$), \n1 = {veclen(\x1,\y1)},
     \p2 = ($(current bounding box.west)$), \n2 = {veclen(\x2,\y2)},
     \p3 = ($(current bounding box.south)$), \n3 = {veclen(\x3,\y3)},
     \p4 = ($(current bounding box.north)$), \n4 = {veclen(\x4,\y4)},
-    \n5={max(\n1, \n2, \n3, \n4)}
+    \n5={max(\n1, \n2, \n3, \n4) + \outlinepadding}
     in (0, 0) circle (\n5);
 
 
